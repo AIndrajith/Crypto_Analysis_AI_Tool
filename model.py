@@ -11,7 +11,7 @@ class MarketFactor(BaseModel):
 
 class CryptoInsights(BaseModel):
     predictions: str
-    confidence: str
+    confidence: int = Field(..., ge=0, le=100)
 
 class CoinMarketAnalysis(BaseModel):
     coin : str
@@ -22,3 +22,14 @@ class CoinMarketAnalysis(BaseModel):
 
 class CryptoAnalysisResponse(BaseModel):
     analysis: List[CoinMarketAnalysis]
+
+class CryptoCompareRequest(CryptoAnalysisRequest):
+    pass
+
+class CryptoComparison(BaseModel):
+    winner: str
+    summary: str
+    reasons: List[str]
+
+class CryptoComparisonResponse(BaseModel):
+    comparison: CryptoComparison
